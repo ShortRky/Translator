@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    padding: 30px;
+    background: #333333;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.translator {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid #e8eaed;
+    border-radius: 10px;
+    font-size: 16px;
+    background-color: white;
+    color: #202124;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    padding: 20px;
+    border: 1px solid #e8eaed;
+    border-radius: 10px;
+    font-size: 16px;
+    resize: none;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+textarea:focus, select:focus {
+    outline: none;
+    border-color: #4285f4;
+    box-shadow: 0 0 0 2px rgba(66,133,244,0.1);
+}
+
+#swapLanguages {
+    background: white;
+    border: 1px solid #e8eaed;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+    color: #5f6368;
+}
+
+#swapLanguages:hover {
+    background: #f8f9fa;
+    transform: rotate(180deg);
+}
+
+#translateBtn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#translateBtn:hover {
+    background-color: #1a73e8;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#targetText {
+    background-color: #f8f9fa;
+}
+
+.loading {
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4285f4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.swap-animation {
+    animation: swap 0.3s ease-in-out;
+}
+
+@keyframes swap {
+    0% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(20px); opacity: 0; }
+    51% { transform: translateX(-20px); }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+.controls {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.controls input {
+    padding: 10px;
+    border: 1px solid #4a4a4a;
+    border-radius: 10px;
+    font-size: 16px;
+    width: 100px;
+    background: #2a2a2a;
+    color: #ffffff;
+}
+
+.controls button {
+    padding: 10px 20px;
+    background-color: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.controls button:hover {
+    background-color: #1a73e8;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.triangle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.row:nth-child(n) .cell:nth-child(n) {
+    animation-delay: calc(0.1s * var(--delay));
+}
